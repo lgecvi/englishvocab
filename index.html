@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>법무 & AI 트렌드 영단어장</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f4f7f6;
+            color: #333;
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        h1, h2 {
+            color: #2c3e50;
+            border-bottom: 2px solid #3498db;
+            padding-bottom: 10px;
+        }
+        .word-card {
+            background: white;
+            border-radius: 8px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            padding: 20px;
+            margin-bottom: 20px;
+            border-left: 5px solid #3498db;
+        }
+        .word-title {
+            font-size: 1.5em;
+            font-weight: bold;
+            color: #2980b9;
+            margin-bottom: 5px;
+        }
+        .word-meaning {
+            font-size: 1.2em;
+            font-weight: bold;
+            color: #e74c3c;
+            margin-bottom: 15px;
+        }
+        .word-example {
+            background-color: #ecf0f1;
+            padding: 10px;
+            border-radius: 5px;
+            font-style: italic;
+            margin-bottom: 10px;
+        }
+        .word-example strong {
+            color: #c0392b;
+        }
+        .word-importance {
+            font-size: 0.95em;
+            color: #27ae60;
+            font-weight: bold;
+        }
+        .json-section {
+            background: #fff;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            margin-top: 40px;
+        }
+        textarea {
+            width: 100%;
+            font-family: monospace;
+            padding: 10px;
+            border: 1px solid #bdc3c7;
+            border-radius: 5px;
+            margin-bottom: 10px;
+            box-sizing: border-box;
+        }
+        button {
+            background-color: #3498db;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            font-size: 1em;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+        button:hover {
+            background-color: #2980b9;
+        }
+        .error-msg {
+            color: #e74c3c;
+            font-weight: bold;
+            margin-top: 10px;
+        }
+    </style>
+</head>
+<body>
+
+    <h1>법무 & AI 트렌드 영단어장</h1>
+    <p>본문의 문맥과 실무적/학술적 중요도를 반영한 맞춤형 단어장입니다.</p>
+
+    <!-- 단어장이 렌더링될 영역 -->
+    <div id="word-list"></div>
+
+    <!-- 사용자 정의 JSON 추가 영역 -->
+    <div class="json-section">
+        <h2>➕ JSON으로 내 단어 추가하기</h2>
+        <p>아래와 같은 JSON 배열 형식으로 새로운 단어들을 입력한 뒤 '추가하기'를 누르면 단어장에 즉시 반영됩니다.</p>
+        <textarea id="json-input" rows="8">
+[
+  {
+    "word": "new_word",
+    "meaning": "새로운 단어 뜻",
+    "example": "This is an example sentence for the <strong>new_word</strong>.",
+    "importance": "★★★☆☆ (실무 사용 빈도: 보통)"
+  }
+]
+        </textarea>
+        <button onclick="addWordsFromJson()">추가하기</button>
+        <div id="error-msg" class="error-msg"></div>
+    </div>
+
+    <script>
+        // 초기 단어장 데이터 (JSON 형식)
+        let wordsData = [
+            {
+                "word": "infiltrate",
+                "meaning": "스며들다, 침투하다",
+                "example": "The powerful tool, often praised for its speed and efficiency, is poised to <strong>infiltrate</strong> many areas of the workforce...",
+                "importance": "★★★★☆ (실무/경영: 신기술이나 새로운 정책이 조직 및 시장에 진입/확산됨을 설명할 때 유용함)"
+            },
+            {
+                "word": "ramification",
+                "meaning": "(파생된) 결과, 영향, 파장",
+                "example": "However, little is known about AI’s social <strong>ramifications</strong>.",
+                "importance": "★★★★★ (법률/사업: 특정 결정이나 기술 도입이 초래할 복잡한 '파급 효과'나 '리스크'를 논할 때 필수적인 단어)"
+            },
+            {
+                "word": "be held liable for",
+                "meaning": "~에 대해 법적 책임을 지다",
+                "example": "...companies are <strong>being held liable for</strong> a rising issue of hiring discrimination in AI-powered hiring tools.",
+                "importance": "★★★★★ (법무: 컴플라이언스 및 손해배상 책임 등 직접적인 법적 책임을 지칭하는 핵심 표현)"
+            },
+            {
+                "word": "equitable",
+                "meaning": "공정한, 형평성에 맞는",
+                "example": "...advocates that a strong effort be made to ensure that AI tools are lawful and <strong>equitable</strong> before they are used...",
+                "importance": "★★★★★ (법무/ESG: 차별 금지, 공정성, 노무 리스크 등을 다룰 때 널리 쓰이는 표현)"
+            },
+            {
+                "word": "autonomy",
+                "meaning": "자율성",
+                "example": "technology that enables computers and machines to simulate human learning... and <strong>autonomy</strong>.",
+                "importance": "★★★★☆ (AI/계약: 시스템의 독립적 작동이나 법인/개인의 자율적 권한을 명시할 때 자주 사용)"
+            },
+            {
+                "word": "undercurrent",
+                "meaning": "(표면 아래의) 암류, 기저에 깔린 느낌/현상",
+                "example": "...recent legal cases have exposed an <strong>undercurrent</strong> of racism in this emerging practice.",
+                "importance": "★★★☆☆ (분석/보고서: 겉으로 드러나지 않은 숨은 리스크나 차별적 동향을 지적할 때 훌륭한 표현)"
+            },
+            {
+                "word": "allegation",
+                "meaning": "(충분한 증거가 없는) 혐의, 주장",
+                "example": "Workday... has recently been sued over <strong>allegations</strong> of hiring discrimination.",
+                "importance": "★★★★★ (소송/법무: 판결 확정 전 원고 측의 '주장'이나 '의혹'을 객관적으로 지칭할 때 반드시 필요)"
+            },
+            {
+                "word": "perpetuate",
+                "meaning": "영구화하다, 지속시키다",
+                "example": "The 2024 study found that AI has started to “<strong>perpetuate</strong> systematic racial prejudices”...",
+                "importance": "★★★★☆ (학술/보고: 위법 행위나 차별, 불공정 관행 등이 시스템적으로 고착화되는 현상을 설명할 때 쓰임)"
+            },
+            {
+                "word": "plaintiff",
+                "meaning": "원고 (소송을 제기한 사람)",
+                "example": "On February 21st, 2023, <strong>plaintiff</strong>, Derek Mobley, filed a lawsuit against Workday Inc...",
+                "importance": "★★★★★ (법률: 소송 관련 문서 판독 시 피고(Defendant)와 대비되는 기본 필수 법률 용어)"
+            },
+            {
+                "word": "corroborate",
+                "meaning": "(증거나 정보로) 입증하다, 확증하다",
+                "example": "The claims made by plaintiffs in Mobley and Harper seem to be <strong>corroborated</strong> by emerging research...",
+                "importance": "★★★★★ (사실조사/법무: 특정 주장이나 사실관계가 추가 증거(연구결과 등)를 통해 뒷받침됨을 나타낼 때 사용)"
+            },
+            {
+                "word": "augment",
+                "meaning": "증강하다, 증가시키다, 보조하다",
+                "example": "Currently, AI has begun to <strong>augment</strong> the human resources industry...",
+                "importance": "★★★★☆ (기술/비즈니스: AI나 자동화 툴이 인간의 업무 역량을 '강화/보조'한다고 표현할 때 핵심적으로 쓰임)"
+            },
+            {
+                "word": "egregious",
+                "meaning": "지독한, 터무니없는",
+                "example": "...a glitch where it can sometimes purport false or <strong>egregious</strong> claims that are often hidden...",
+                "importance": "★★★★☆ (법무: '중대한 위반', '명백한 오류/오작동' 등 심각성을 강조할 때 자주 사용되는 격식어)"
+            },
+            {
+                "word": "fictitious",
+                "meaning": "허구의, 지어낸",
+                "example": "...often hidden beneath <strong>fictitious</strong> evidence [14].",
+                "importance": "★★★★☆ (증거/AI: AI의 할루시네이션(환각)으로 인한 위조 정보나 법정에서의 허위 증거를 칭할 때 유용)"
+            },
+            {
+                "word": "juxtaposition",
+                "meaning": "병치, 나란히 놓음 (비교/대조를 위해)",
+                "example": "The <strong>juxtaposition</strong> of fictitious information and unchecked racial bias could result in...",
+                "importance": "★★★☆☆ (학술/분석: 두 가지 상반되거나 독립된 요인(예: 환각 현상과 편향성)이 결합될 때의 효과를 논리적으로 서술할 때)"
+            },
+            {
+                "word": "antisemitic",
+                "meaning": "반유대주의의",
+                "example": "...recently made <strong>antisemitic</strong> statements and even suggested that there was an ongoing “white genocide”...",
+                "importance": "★★☆☆☆ (사회정치: 특정 소수자 혐오 발언 사례를 나타낼 때 쓰이나 범용성은 다소 낮음)"
+            },
+            {
+                "word": "found to partake",
+                "meaning": "~에 관여/참여하는 것으로 밝혀지다",
+                "example": "AI tools are <strong>found to partake</strong> in prejudiced ways of thinking...",
+                "importance": "★★★☆☆ (조사보고서: 조사나 감사 결과, 주체가 부정적인 패턴이나 관행에 '연루됨'을 우회적/격식 있게 표현할 때)"
+            }
+        ];
+
+        // 단어장 렌더링 함수
+        function renderWords() {
+            const container = document.getElementById("word-list");
+            container.innerHTML = ""; // 기존 내용 초기화
+
+            wordsData.forEach(item => {
+                const card = document.createElement("div");
+                card.className = "word-card";
+                
+                card.innerHTML = `
+                    <div class="word-title">${item.word}</div>
+                    <div class="word-meaning">${item.meaning}</div>
+                    <div class="word-example">"${item.example}"</div>
+                    <div class="word-importance">${item.importance}</div>
+                `;
+                container.appendChild(card);
+            });
+        }
+
+        // 사용자가 JSON을 통해 단어를 추가하는 함수
+        function addWordsFromJson() {
+            const inputEle = document.getElementById("json-input");
+            const errorEle = document.getElementById("error-msg");
+            errorEle.innerText = "";
+
+            try {
+                const newData = JSON.parse(inputEle.value);
+                
+                if (!Array.isArray(newData)) {
+                    throw new Error("JSON 형식은 배열([ { ... } ]) 형태여야 합니다.");
+                }
+
+                // 기존 데이터에 병합
+                wordsData = wordsData.concat(newData);
+                
+                // 다시 렌더링
+                renderWords();
+                
+                // 입력창 초기화 및 성공 메시지
+                inputEle.value = "[\n  {\n    \"word\": \"\",\n    \"meaning\": \"\",\n    \"example\": \"\",\n    \"importance\": \"\"\n  }\n]";
+                alert("단어가 성공적으로 추가되었습니다!");
+
+            } catch (err) {
+                errorEle.innerText = "❌ JSON 파싱 에러: 형식을 다시 확인해주세요. (" + err.message + ")";
+            }
+        }
+
+        // 최초 로딩 시 단어장 렌더링
+        window.onload = renderWords;
+    </script>
+</body>
+</html>
