@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>법무 & AI 트렌드 영단어장</title>
+    <title>법무 & AI 트렌드 영단어장 (통합본)</title>
     <style>
         body {
             font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
@@ -44,6 +44,7 @@
             border-radius: 5px;
             font-style: italic;
             margin-bottom: 10px;
+            line-height: 1.5;
         }
         .word-example strong {
             color: #c0392b;
@@ -90,13 +91,11 @@
 </head>
 <body>
 
-    <h1>법무 & AI 트렌드 영단어장</h1>
-    <p>본문의 문맥과 실무적/학술적 중요도를 반영한 맞춤형 단어장입니다.</p>
+    <h1>법무 & AI 트렌드 영단어장 (통합본)</h1>
+    <p>AI 고용 차별 판례 및 인신보호영장 집단소송(Habeas Class Actions) 관련 문맥과 실무적 중요도를 반영한 맞춤형 단어장입니다.</p>
 
-    <!-- 단어장이 렌더링될 영역 -->
     <div id="word-list"></div>
 
-    <!-- 사용자 정의 JSON 추가 영역 -->
     <div class="json-section">
         <h2>➕ JSON으로 내 단어 추가하기</h2>
         <p>아래와 같은 JSON 배열 형식으로 새로운 단어들을 입력한 뒤 '추가하기'를 누르면 단어장에 즉시 반영됩니다.</p>
@@ -115,8 +114,8 @@
     </div>
 
     <script>
-        // 초기 단어장 데이터 (JSON 형식)
         let wordsData = [
+            // 첫 번째 글 (Mobley v. Workday and AI Discrimination)
             {
                 "word": "infiltrate",
                 "meaning": "스며들다, 침투하다",
@@ -127,7 +126,7 @@
                 "word": "ramification",
                 "meaning": "(파생된) 결과, 영향, 파장",
                 "example": "However, little is known about AI’s social <strong>ramifications</strong>.",
-                "importance": "★★★★★ (법률/사업: 특정 결정이나 기술 도입이 초래할 복잡한 '파급 효과'나 '리스크'를 논할 때 필수적인 단어)"
+                "importance": "★★★★★ (법률/사업: 특정 결정이나 기술 도입이 초래할 복잡한 '파급 효과'나 '리스크'를 논할 때 필수)"
             },
             {
                 "word": "be held liable for",
@@ -163,7 +162,7 @@
                 "word": "perpetuate",
                 "meaning": "영구화하다, 지속시키다",
                 "example": "The 2024 study found that AI has started to “<strong>perpetuate</strong> systematic racial prejudices”...",
-                "importance": "★★★★☆ (학술/보고: 위법 행위나 차별, 불공정 관행 등이 시스템적으로 고착화되는 현상을 설명할 때 쓰임)"
+                "importance": "★★★★☆ (학술/보고: 위법 행위나 차별, 불공정 관행 등이 시스템적으로 고착화되는 현상을 설명할 때)"
             },
             {
                 "word": "plaintiff",
@@ -175,13 +174,13 @@
                 "word": "corroborate",
                 "meaning": "(증거나 정보로) 입증하다, 확증하다",
                 "example": "The claims made by plaintiffs in Mobley and Harper seem to be <strong>corroborated</strong> by emerging research...",
-                "importance": "★★★★★ (사실조사/법무: 특정 주장이나 사실관계가 추가 증거(연구결과 등)를 통해 뒷받침됨을 나타낼 때 사용)"
+                "importance": "★★★★★ (사실조사/법무: 특정 주장이나 사실관계가 추가 증거를 통해 뒷받침됨을 나타낼 때 사용)"
             },
             {
                 "word": "augment",
                 "meaning": "증강하다, 증가시키다, 보조하다",
                 "example": "Currently, AI has begun to <strong>augment</strong> the human resources industry...",
-                "importance": "★★★★☆ (기술/비즈니스: AI나 자동화 툴이 인간의 업무 역량을 '강화/보조'한다고 표현할 때 핵심적으로 쓰임)"
+                "importance": "★★★★☆ (기술/비즈니스: AI나 자동화 툴이 인간의 업무 역량을 '강화/보조'한다고 표현할 때 쓰임)"
             },
             {
                 "word": "egregious",
@@ -193,32 +192,170 @@
                 "word": "fictitious",
                 "meaning": "허구의, 지어낸",
                 "example": "...often hidden beneath <strong>fictitious</strong> evidence [14].",
-                "importance": "★★★★☆ (증거/AI: AI의 할루시네이션(환각)으로 인한 위조 정보나 법정에서의 허위 증거를 칭할 때 유용)"
+                "importance": "★★★★☆ (증거/AI: 환각(Hallucination) 현상으로 인한 위조 정보나 법정 허위 증거를 칭할 때 유용)"
             },
             {
                 "word": "juxtaposition",
-                "meaning": "병치, 나란히 놓음 (비교/대조를 위해)",
+                "meaning": "병치, 나란히 놓음 (비교/대조)",
                 "example": "The <strong>juxtaposition</strong> of fictitious information and unchecked racial bias could result in...",
-                "importance": "★★★☆☆ (학술/분석: 두 가지 상반되거나 독립된 요인(예: 환각 현상과 편향성)이 결합될 때의 효과를 논리적으로 서술할 때)"
+                "importance": "★★★☆☆ (학술/분석: 두 가지 상반되거나 독립된 요인이 결합될 때의 효과를 논리적으로 서술할 때)"
             },
             {
                 "word": "antisemitic",
                 "meaning": "반유대주의의",
                 "example": "...recently made <strong>antisemitic</strong> statements and even suggested that there was an ongoing “white genocide”...",
-                "importance": "★★☆☆☆ (사회정치: 특정 소수자 혐오 발언 사례를 나타낼 때 쓰이나 범용성은 다소 낮음)"
+                "importance": "★★☆☆☆ (사회정치: 특정 혐오 발언 사례를 나타낼 때 쓰임)"
             },
             {
                 "word": "found to partake",
                 "meaning": "~에 관여/참여하는 것으로 밝혀지다",
                 "example": "AI tools are <strong>found to partake</strong> in prejudiced ways of thinking...",
-                "importance": "★★★☆☆ (조사보고서: 조사나 감사 결과, 주체가 부정적인 패턴이나 관행에 '연루됨'을 우회적/격식 있게 표현할 때)"
+                "importance": "★★★☆☆ (조사보고서: 주체가 부정적인 관행 등에 '연루됨'을 우회적/격식 있게 표현할 때)"
+            },
+            // 두 번째 글 (Habeas Class Actions)
+            {
+                "word": "habeas (corpus)",
+                "meaning": "인신보호영장 (구속 적부 심사)",
+                "example": "Can <strong>habeas</strong> corpus cases proceed as class actions?",
+                "importance": "★★★★★ (법무: 구속이나 억류의 적법성을 다루는 영미법계의 핵심 인권/법률 용어)"
+            },
+            {
+                "word": "squarely",
+                "meaning": "정면으로, 분명히, 직접적으로",
+                "example": "The Supreme Court has never <strong>squarely</strong> answered that question...",
+                "importance": "★★★☆☆ (법무/논문: 쟁점이나 질문에 대해 법원이나 학설이 '명확하게/직접적으로' 판단했는지 명시할 때)"
+            },
+            {
+                "word": "wholesale",
+                "meaning": "대규모의, 도매의, 무차별적인",
+                "example": "But the Trump Administration’s <strong>wholesale</strong> push to expel noncitizens has forced the question...",
+                "importance": "★★★★☆ (정책/법무: 예외 없이 대규모로 또는 무차별적으로 적용되는 정책이나 조치를 묘사할 때)"
+            },
+            {
+                "word": "litigation",
+                "meaning": "소송, 소송 과정",
+                "example": "...forced the question to the center of modern civil rights <strong>litigation</strong>.",
+                "importance": "★★★★★ (법무: 재판을 통한 법적 분쟁 절차를 포괄적으로 이르는 필수 기본 어휘)"
+            },
+            {
+                "word": "adjudication",
+                "meaning": "판결, 선고, 사법적 결정",
+                "example": "...when representative <strong>adjudication</strong> promotes efficiency and fairness.",
+                "importance": "★★★★★ (법무: 법원을 통한 분쟁 해결이나 구속력 있는 판결 절차를 뜻하는 핵심 용어)"
+            },
+            {
+                "word": "injunctive",
+                "meaning": "금지 명령의, 명령적인",
+                "example": "...introduction of Rule 23(b)(2) for classes seeking <strong>injunctive</strong> and declaratory relief.",
+                "importance": "★★★★★ (법무: 가처분(injunction), 금지명령 구제(injunctive relief)를 다룰 때 필수)"
+            },
+            {
+                "word": "declaratory",
+                "meaning": "선언적인, 확인적인",
+                "example": "...for classes seeking injunctive and <strong>declaratory</strong> relief.",
+                "importance": "★★★★★ (법무: 확인 판결(declaratory judgment/relief) 등 법적 권리 관계를 확정 짓는 판결을 의미할 때)"
+            },
+            {
+                "word": "appellate",
+                "meaning": "항소의, 상소의",
+                "example": "That is, every single federal <strong>appellate</strong> jurisdiction accepts habeas class treatment.",
+                "importance": "★★★★★ (법무: 1심 판결에 불복하는 항소법원(appellate court)이나 항소 관할을 논할 때 반드시 필요)"
+            },
+            {
+                "word": "conform",
+                "meaning": "따르다, 순응하다, 일치하다",
+                "example": "If a Federal Rule of Civil Procedure “<strong>conforms</strong>” to a history of habeas practice...",
+                "importance": "★★★★☆ (컴플라이언스: 관행, 법률, 규칙에 부합하거나 따르는 상태를 나타냄)"
+            },
+            {
+                "word": "proceed",
+                "meaning": "진행하다, 나아가다",
+                "example": "Can habeas corpus cases <strong>proceed</strong> as class actions?",
+                "importance": "★★★★☆ (법무/실무: 소송이나 심문 등 특정 절차가 '어떤 방식으로 진행'되는 양상을 서술할 때)"
+            },
+            {
+                "word": "analogous",
+                "meaning": "유사한, 비슷한",
+                "example": "Courts also can — and do — look to the content of useful but “non-conforming” rules to craft <strong>analogous</strong> habeas procedure...",
+                "importance": "★★★★☆ (법리: 법률 해석 시 유추 적용(analogous application)이나 유사 판례를 비교할 때 빈출)"
+            },
+            {
+                "word": "amenable",
+                "meaning": "기꺼이 따르는, 처리가 가능한, 영향을 받는",
+                "example": "Habeas cases with common issues are <strong>amenable</strong> to class adjudication.",
+                "importance": "★★★★☆ (법무/논문: 특정 규정이나 절차를 '적용할 수 있는(적합한)' 상황임을 서술할 때)"
+            },
+            {
+                "word": "fragment",
+                "meaning": "분해하다, 파편화하다 / 파편",
+                "example": "...and defeat gamesmanship by defendants in more <strong>fragmented</strong> adjudication.",
+                "importance": "★★★☆☆ (실무/학술: 소송이나 심사가 개별로 쪼개져 비효율적으로 파편화되는 현상을 비판할 때)"
+            },
+            {
+                "word": "anodyne",
+                "meaning": "온건한, 자극적이지 않은, 진통제",
+                "example": "This <strong>anodyne</strong> procedural question is an emergent civil rights dispute.",
+                "importance": "★★☆☆☆ (문어체: 겉보기엔 무난하고 논쟁거리가 없어 보이는 쟁점이나 사안을 묘사할 때)"
+            },
+            {
+                "word": "dispute",
+                "meaning": "분쟁, 논쟁",
+                "example": "This anodyne procedural question is an emergent civil rights <strong>dispute</strong>.",
+                "importance": "★★★★★ (법무: 분쟁 해결(dispute resolution) 등 당사자 간의 법적 갈등을 칭하는 1순위 어휘)"
+            },
+            {
+                "word": "pertinent",
+                "meaning": "적절한, 관련 있는",
+                "example": "...under other statutory authority, including the All Writs Act and the <strong>pertinent</strong> habeas corpus statute...",
+                "importance": "★★★★☆ (실무: 해당 사안에 '직접적으로 관련이 있거나 적용되는' 법령/사실관계를 지칭할 때)"
+            },
+            {
+                "word": "contravene",
+                "meaning": "위반하다, 모순되다, 반대하다",
+                "example": "The idea that habeas litigants cannot proceed as a class <strong>contravenes</strong> basic premises...",
+                "importance": "★★★★☆ (법무: 법률, 규칙, 원칙을 정면으로 위반하거나 저촉된다고 주장할 때 쓰이는 격식어)"
+            },
+            {
+                "word": "endorse",
+                "meaning": "지지하다, 승인하다",
+                "example": "The six regional circuits to have formally reached the question all <strong>endorse</strong> habeas class treatment...",
+                "importance": "★★★★☆ (법무/정치: 법원, 당국, 전문가가 특정 법리나 관행을 공식적으로 '지지/인정'할 때)"
+            },
+            {
+                "word": "auxiliary",
+                "meaning": "보조의, 예비의",
+                "example": "It is only recent, <strong>auxiliary</strong> Supreme Court opinions, and those opinions alone...",
+                "importance": "★★★☆☆ (학술: 주된 근거가 아닌 부수적이거나 방론적인 의견을 설명할 때)"
+            },
+            {
+                "word": "compatible",
+                "meaning": "양립할 수 있는, 호환되는",
+                "example": "...whether a generally applicable procedure is historically and practically <strong>compatible</strong> with habeas adjudication.",
+                "importance": "★★★★☆ (법무/기술: 두 절차나 규정이 충돌하지 않고 '함께 쓰일 수 있는지'를 평가할 때)"
+            },
+            {
+                "word": "postconviction",
+                "meaning": "유죄 판결 이후의",
+                "example": "...<strong>postconviction</strong> challenges, in particular, will often turn on individual procedural...",
+                "importance": "★★★★☆ (형사소송: 유죄 선고 후 제기되는 이의신청(구제절차)을 한정 지어 부르는 법률 전문용어)"
+            },
+            {
+                "word": "provision",
+                "meaning": "조항, 규정, 제공",
+                "example": "...or a remedial <strong>provision</strong> of the federal habeas statute.",
+                "importance": "★★★★★ (법무/계약: 법률이나 계약서 상의 개별 '조항'을 뜻하는 가장 기본적이고 중요한 단어)"
+            },
+            {
+                "word": "statutory",
+                "meaning": "법정의, 법령의",
+                "example": "...analogous habeas procedure under other <strong>statutory</strong> authority...",
+                "importance": "★★★★★ (법무: 판례법(Common Law)과 대비되는, 의회가 제정한 성문법상의 권한/근거를 뜻함)"
             }
         ];
 
-        // 단어장 렌더링 함수
         function renderWords() {
             const container = document.getElementById("word-list");
-            container.innerHTML = ""; // 기존 내용 초기화
+            container.innerHTML = ""; 
 
             wordsData.forEach(item => {
                 const card = document.createElement("div");
@@ -234,7 +371,6 @@
             });
         }
 
-        // 사용자가 JSON을 통해 단어를 추가하는 함수
         function addWordsFromJson() {
             const inputEle = document.getElementById("json-input");
             const errorEle = document.getElementById("error-msg");
@@ -247,13 +383,9 @@
                     throw new Error("JSON 형식은 배열([ { ... } ]) 형태여야 합니다.");
                 }
 
-                // 기존 데이터에 병합
                 wordsData = wordsData.concat(newData);
-                
-                // 다시 렌더링
                 renderWords();
                 
-                // 입력창 초기화 및 성공 메시지
                 inputEle.value = "[\n  {\n    \"word\": \"\",\n    \"meaning\": \"\",\n    \"example\": \"\",\n    \"importance\": \"\"\n  }\n]";
                 alert("단어가 성공적으로 추가되었습니다!");
 
@@ -262,7 +394,6 @@
             }
         }
 
-        // 최초 로딩 시 단어장 렌더링
         window.onload = renderWords;
     </script>
 </body>
